@@ -1,3 +1,16 @@
+// Google Analytics 4 (G-L7FK5X2K0X) — loaded site-wide via main.js
+(function () {
+  var gaScript = document.createElement("script");
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-L7FK5X2K0X";
+  document.head.appendChild(gaScript);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", "G-L7FK5X2K0X");
+})();
+
 const navToggle = document.querySelector("[data-nav-toggle]");
 const siteNav = document.querySelector("[data-site-nav]");
 const inquiryForms = document.querySelectorAll("[data-inquiry-form]");
