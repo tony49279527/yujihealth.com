@@ -1,14 +1,80 @@
-// Google Analytics 4 (G-L7FK5X2K0X) — loaded site-wide via main.js
+// Google Analytics 4 (G-L7FK5X2K0X) with Consent Mode v2 — analytics loads only after consent
 (function () {
-  var gaScript = document.createElement("script");
-  gaScript.async = true;
-  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-L7FK5X2K0X";
-  document.head.appendChild(gaScript);
+  var CONSENT_KEY = "yuji:analytics-consent";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
-  gtag("js", new Date());
-  gtag("config", "G-L7FK5X2K0X");
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied"
+  });
+  var stored = null;
+  try { stored = window.localStorage.getItem(CONSENT_KEY); } catch (e) {}
+  function loadGa() {
+    if (window.__yujiGaLoaded) return;
+    window.__yujiGaLoaded = true;
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-L7FK5X2K0X";
+    document.head.appendChild(gaScript);
+    gtag("js", new Date());
+    gtag("config", "G-L7FK5X2K0X");
+  }
+  function saveChoice(choice) {
+    try { window.localStorage.setItem(CONSENT_KEY, choice); } catch (e) {}
+    if (choice === "granted") {
+      gtag("consent", "update", { analytics_storage: "granted" });
+      loadGa();
+    }
+  }
+  if (stored === "granted") {
+    gtag("consent", "update", { analytics_storage: "granted" });
+    loadGa();
+  } else if (stored !== "denied") {
+    var showBanner = function () {
+      if (document.getElementById("yuji-consent-banner")) return;
+      var isZh = (document.documentElement.lang || "en").toLowerCase().startsWith("zh");
+      var banner = document.createElement("div");
+      banner.id = "yuji-consent-banner";
+      banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-label", isZh ? "Cookie 同意" : "Cookie consent");
+      banner.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1a1a1a;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px;font-size:14px;line-height:1.5";
+      var text = document.createElement("p");
+      text.style.cssText = "margin:0 0 12px";
+      text.textContent = isZh
+        ? "我们使用 Google Analytics 统计访问量，仅在您同意后才会加载。您可以拒绝，不影响浏览和询盘。"
+        : "We use Google Analytics to measure site traffic. It loads only if you accept. Declining does not affect browsing or sending an inquiry.";
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:10px;flex-wrap:wrap";
+      var accept = document.createElement("button");
+      accept.type = "button";
+      accept.textContent = isZh ? "同意" : "Accept";
+      accept.style.cssText = "background:#111;color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:14px";
+      var decline = document.createElement("button");
+      decline.type = "button";
+      decline.textContent = isZh ? "拒绝" : "Decline";
+      decline.style.cssText = "background:#fff;color:#111;border:1px solid #bbb;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:14px";
+      var privacy = document.createElement("a");
+      privacy.href = "/privacy/";
+      privacy.textContent = isZh ? "隐私政策" : "Privacy policy";
+      privacy.style.cssText = "align-self:center;color:#555";
+      accept.addEventListener("click", function () { saveChoice("granted"); banner.remove(); });
+      decline.addEventListener("click", function () { saveChoice("denied"); banner.remove(); });
+      row.appendChild(accept); row.appendChild(decline); row.appendChild(privacy);
+      banner.appendChild(text); banner.appendChild(row);
+      document.body.appendChild(banner);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner);
+    else showBanner();
+  }
+  document.addEventListener("click", function (event) {
+    if (event.target && event.target.closest && event.target.closest("[data-consent-reset]")) {
+      try { window.localStorage.removeItem(CONSENT_KEY); } catch (e) {}
+      window.location.reload();
+    }
+  });
 })();
 
 const navToggle = document.querySelector("[data-nav-toggle]");

@@ -2,6 +2,5 @@
   "enabled": false,
   "provider": "plausible",
   "plausibleDomain": "yujihealth.com",
-  "plausibleScriptSrc": "https://plausible.io/js/script.js",
-  "notes": "Plausible loading is disabled until account ownership, domain access, event receipt, retention, and export responsibility are verified. The bounded event code remains dormant and must not include secrets, personal fields, or RFQ text when re-enabled."
+  "plausibleScriptSrc": "https://plausible.io/js/script.js"
 }
