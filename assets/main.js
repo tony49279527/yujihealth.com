@@ -110,7 +110,7 @@ const trackEvent = (name, props = {}) => {
 
 const eventLanguage = isZh ? "zh" : "en";
 const eventContentType = currentPath.startsWith("/resources/") ? "guide" : currentPath === "/" ? "home" : "page";
-const ATTACHMENT_MAX_BYTES = 3 * 1024 * 1024;
+const ATTACHMENT_MAX_BYTES = 2 * 1024 * 1024;
 const ATTACHMENT_EXTENSIONS = ["pdf", "xls", "xlsx", "doc", "docx", "png", "jpg", "jpeg"];
 
 try {
@@ -327,7 +327,7 @@ inquiryForms.forEach((inquiryForm) => {
         return;
       }
       if (attachmentFile.size > ATTACHMENT_MAX_BYTES) {
-        setFormNote(isZh ? "附件需小于 3 MB，较大文件请改用简介链接。" : "Attachment must be 3 MB or smaller — use a brief link for larger files.", "error");
+        setFormNote(isZh ? "附件需小于 2 MB，较大文件请改用简介链接。" : "Attachment must be 2 MB or smaller — use a brief link for larger files.", "error");
         return;
       }
       try {

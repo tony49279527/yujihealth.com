@@ -2,7 +2,7 @@ const DEFAULT_PUBLIC_EMAIL = "info@yujihealth.com";
 const DEFAULT_INQUIRY_TO = DEFAULT_PUBLIC_EMAIL;
 const PROVIDER_TIMEOUT_MS = 12000;
 const ATTACHMENT_EXTENSIONS = new Set(["pdf", "xls", "xlsx", "doc", "docx", "png", "jpg", "jpeg"]);
-const ATTACHMENT_MAX_BYTES = 3 * 1024 * 1024;
+const ATTACHMENT_MAX_BYTES = 2 * 1024 * 1024;
 
 const json = (response, statusCode, body) => {
   response.statusCode = statusCode;
@@ -51,7 +51,7 @@ const sanitizeAttachment = (attachment) => {
     return { error: "Attachment could not be decoded." };
   }
   if (byteLength === 0 || byteLength > ATTACHMENT_MAX_BYTES) {
-    return { error: "Attachment must be 3 MB or smaller." };
+    return { error: "Attachment must be 2 MB or smaller." };
   }
   return { filename, content };
 };
