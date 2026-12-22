@@ -1152,14 +1152,14 @@ details p {
   }
 
   .hero {
-    min-height: 840px;
-    padding: 54px 0 24px;
+    min-height: 0;
+    padding: 40px 0 24px;
     align-content: start;
   }
 
   .hero-media::after {
     background:
-      linear-gradient(180deg, rgba(247, 251, 249, 0.99) 0%, rgba(247, 251, 249, 0.91) 52%, rgba(247, 251, 249, 0.2) 100%),
+      linear-gradient(180deg, rgba(247, 251, 249, 0.94) 0%, rgba(247, 251, 249, 0.78) 42%, rgba(247, 251, 249, 0.12) 78%),
       linear-gradient(0deg, rgba(247, 251, 249, 1) 0%, rgba(247, 251, 249, 0) 28%);
   }
 
