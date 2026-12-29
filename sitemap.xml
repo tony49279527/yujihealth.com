@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://yujihealth.com/resources/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -202,6 +202,12 @@
     <loc>https://yujihealth.com/resources/sanitary-pad-sample-evaluation-checklist/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yujihealth.com/resources/private-label-sanitary-pad-packaging-checklist/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 </urlset>
